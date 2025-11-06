@@ -7,6 +7,18 @@ defmodule MessagingServiceWeb.Router do
 
   scope "/api", MessagingServiceWeb do
     pipe_through :api
+
+    # Message sending endpoints
+    post "/messages/sms", MessageController, :send_sms
+    post "/messages/email", MessageController, :send_email
+
+    # Webhook endpoints for receiving messages
+    post "/webhooks/sms", WebhookController, :receive_sms
+    post "/webhooks/email", WebhookController, :receive_email
+
+    # Conversation management
+    get "/conversations", ConversationController, :index
+    get "/conversations/:id/messages", ConversationController, :show_messages
   end
 
   # Enable LiveDashboard in development
