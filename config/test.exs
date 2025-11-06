@@ -16,9 +16,9 @@ config :messaging_service, MessagingService.Repo,
 # We don't run a server during test. If one is required,
 # you can enable the server option below.
 config :messaging_service, MessagingServiceWeb.Endpoint,
-  http: [ip: {127, 0, 0, 1}, port: 4002],
+  http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "8080")],
   secret_key_base: "AKbphm5Ntx+mvxkhaZ8idBrM/uf7lut38aFEmOTtplAvwYebyBOwz4SRfIr29RyY",
-  server: false
+  server: System.get_env("PHX_SERVER") == "true"
 
 # Print only warnings and errors during test
 config :logger, level: :warning
