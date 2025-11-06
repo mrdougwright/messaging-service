@@ -6,10 +6,10 @@ import Config
 # to provide built-in test partitioning in CI environment.
 # Run `mix help test` for more information.
 config :messaging_service, MessagingService.Repo,
-  username: "postgres",
-  password: "postgres",
+  username: "messaging_user",
+  password: "messaging_password",
   hostname: "localhost",
-  database: "messaging_service_test#{System.get_env("MIX_TEST_PARTITION")}",
+  database: "messaging_service_test",
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
 
