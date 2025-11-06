@@ -28,28 +28,12 @@ defmodule MessagingService.Conversations do
   end
 
   @doc """
-  Gets all messages for a conversation, ordered by timestamp.
-  """
-  def list_messages_for_conversation(conversation_id) do
-    Message
-    |> where([m], m.conversation_id == ^conversation_id)
-    |> order_by([m], asc: m.timestamp)
-    |> Repo.all()
-  end
-
-  @doc """
   Creates a message and automatically associates it with the correct conversation.
   Finds or creates a conversation based on participants.
   """
   def create_message(attrs) do
-    participant_type = determine_participant_type(attrs["message_type"] || attrs[:message_type])
-
-    conversation =
-      find_or_create_conversation(
-        attrs["from"] || attrs[:from],
-        attrs["to"] || attrs[:to],
-        participant_type
-      )
+    participant_type = determine_participant_type(attrs.message_type)
+    conversation = find_or_create_conversation(attrs.from, attrs.to, participant_type)
 
     attrs = Map.put(attrs, :conversation_id, conversation.id)
 
