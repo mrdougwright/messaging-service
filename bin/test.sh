@@ -5,6 +5,7 @@
 
 BASE_URL="http://localhost:8080"
 CONTENT_TYPE="Content-Type: application/json"
+MIX_ENV=test
 
 echo "=== Testing Messaging Service Endpoints ==="
 echo "Base URL: $BASE_URL"
@@ -107,4 +108,4 @@ curl -X GET "$BASE_URL/api/conversations/1/messages" \
   -H "$CONTENT_TYPE" \
   -w "\nStatus: %{http_code}\n\n"
 
-echo "=== Test script completed ===" 
+echo "=== Test script completed ==="
